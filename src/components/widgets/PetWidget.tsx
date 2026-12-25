@@ -3,6 +3,7 @@ import { UserProfile, ThemeConfig } from '../../types';
 import { Heart, Sparkles, Smile } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { playPetChirp, triggerHaptic } from '../../utils/audio';
+import { IMAGES } from '../../assets/images';
 
 interface PetWidgetProps {
   profile: UserProfile;
@@ -57,9 +58,9 @@ export const PetWidget: React.FC<PetWidgetProps> = ({
 
   const getPetImage = () => {
     if (profile.petType === 'bunny') {
-      return '/src/assets/images/plush_pet_bunny_1789230976354.jpg';
+      return IMAGES.plushPetBunny;
     }
-    return theme.petDefault || '/src/assets/images/plush_pet_bunny_1789230976354.jpg';
+    return theme.petDefault || IMAGES.plushPetBunny;
   };
 
   return (

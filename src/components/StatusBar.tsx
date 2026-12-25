@@ -4,10 +4,11 @@ import { ThemeConfig } from '../types';
 
 interface StatusBarProps {
   theme: ThemeConfig;
+  darkText?: boolean;
   onOpenQuickToggles?: () => void;
 }
 
-export const StatusBar: React.FC<StatusBarProps> = ({ theme, onOpenQuickToggles }) => {
+export const StatusBar: React.FC<StatusBarProps> = ({ theme, darkText = false, onOpenQuickToggles }) => {
   const [time, setTime] = useState('');
   const [batteryLevel, setBatteryLevel] = useState(88);
   const [isCharging, setIsCharging] = useState(false);
@@ -43,15 +44,16 @@ export const StatusBar: React.FC<StatusBarProps> = ({ theme, onOpenQuickToggles 
     <div
       onClick={onOpenQuickToggles}
       className="w-full h-8 px-5 flex items-center justify-between text-xs font-bold select-none cursor-pointer z-30 transition-colors"
-      style={{ color: '#FFFFFF', textShadow: '0 1px 2px rgba(0,0,0,0.35)' }}
+      style={{
+        color: darkText ? '#0F172A' : '#FFFFFF',
+        textShadow: darkText ? '0 1px 0 rgba(255,255,255,0.65)' : '0 1px 2px rgba(0,0,0,0.35)',
+      }}
     >
       {/* Time */}
       <span className="tracking-tight text-sm font-black">{time || '10:00'}</span>
 
-      {/* Notch / Punch hole indicator (tactile style) */}
-      <div className="w-4 h-4 rounded-full bg-black/40 border border-white/20 shadow-inner flex items-center justify-center">
-        <div className="w-1.5 h-1.5 rounded-full bg-black" />
-      </div>
+      {/* Notch / Swipe-down pill indicator */}
+      <div className={`w-12 h-1.5 rounded-full ${darkText ? 'bg-slate-900/20' : 'bg-white/35'} flex items-center justify-center`} />
 
       {/* System Icons */}
       <div className="flex items-center gap-2">

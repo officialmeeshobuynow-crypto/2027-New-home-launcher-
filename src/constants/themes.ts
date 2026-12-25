@@ -1,4 +1,5 @@
 import { ThemeConfig, ThemeId } from '../types';
+import { IMAGES } from '../assets/images';
 
 export const THEMES: Record<ThemeId, ThemeConfig> = {
   mint: {
@@ -6,7 +7,7 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
     name: 'Mint Plush',
     hindiName: 'पुदीना मखमली',
     description: 'Furry green velvet background with soft cream 3D widgets & friendly bear avatar.',
-    wallpaperUrl: '/src/assets/images/plush_mint_fur_1789230936790.jpg',
+    wallpaperUrl: IMAGES.plushMintFur,
     bgGradient: 'from-[#4E9F76] via-[#387C59] to-[#255D40]',
     cardBg: 'bg-[#55A47D]/85',
     cardBorder: 'border-[#7FD4A7]/30',
@@ -20,8 +21,8 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
     iconColor: 'text-[#FFF9EE]',
     furNoiseOpacity: 0.25,
     isDark: false,
-    avatarDefault: '/src/assets/images/plush_avatar_bear_1789230963775.jpg',
-    petDefault: '/src/assets/images/plush_pet_bunny_1789230976354.jpg',
+    avatarDefault: IMAGES.plushAvatarBear,
+    petDefault: IMAGES.plushPetBunny,
     cornerRadius: 28,
   },
   sky_blue: {
@@ -29,8 +30,8 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
     name: 'Sky Blue Plush',
     hindiName: 'आसमानी रोयेंदार',
     description: 'Soft sky-blue faux fleece with puffy cloud cards and snowy white controls.',
-    wallpaperUrl: '/src/assets/images/plush_blue_fur_1789230949926.jpg',
-    bgGradient: 'from-[#64B5F6] via-[#42A5F5] to-[#1E88E5]',
+    wallpaperUrl: IMAGES.plushSkyDoodleBg,
+    bgGradient: 'from-[#7CC3F7] via-[#62B0EC] to-[#4596D8]',
     cardBg: 'bg-[#5FAEE6]/85',
     cardBorder: 'border-[#BBDEFB]/40',
     cardText: 'text-[#FFFFFF]',
@@ -43,8 +44,8 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
     iconColor: 'text-white',
     furNoiseOpacity: 0.22,
     isDark: false,
-    avatarDefault: '/src/assets/images/plush_avatar_bear_1789230963775.jpg',
-    petDefault: '/src/assets/images/plush_pet_bunny_1789230976354.jpg',
+    avatarDefault: IMAGES.plushAvatarBear,
+    petDefault: IMAGES.plushPetBunny,
     cornerRadius: 28,
   },
   lavender: {
@@ -52,7 +53,7 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
     name: 'Lavender Dream',
     hindiName: 'लैवेंडर सपना',
     description: 'Soft pastel purple plush fleece with gentle mauve buttons and dreamlike atmosphere.',
-    wallpaperUrl: '/src/assets/images/plush_blue_fur_1789230949926.jpg', // will have lilac filter
+    wallpaperUrl: IMAGES.plushBlueFur,
     bgGradient: 'from-[#B39DDB] via-[#9575CD] to-[#7E57C2]',
     cardBg: 'bg-[#9E81D4]/85',
     cardBorder: 'border-[#EDE7F6]/30',
@@ -66,8 +67,8 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
     iconColor: 'text-white',
     furNoiseOpacity: 0.2,
     isDark: false,
-    avatarDefault: '/src/assets/images/plush_avatar_bear_1789230963775.jpg',
-    petDefault: '/src/assets/images/plush_pet_bunny_1789230976354.jpg',
+    avatarDefault: IMAGES.plushAvatarBear,
+    petDefault: IMAGES.plushPetBunny,
     cornerRadius: 28,
   },
   emerald_night: {
@@ -75,7 +76,7 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
     name: 'Emerald Night',
     hindiName: 'पन्ना रात्रि',
     description: 'Deep midnight emerald velvet with high-contrast glowing cream & lime controls.',
-    wallpaperUrl: '/src/assets/images/plush_mint_fur_1789230936790.jpg',
+    wallpaperUrl: IMAGES.plushEmeraldFur,
     bgGradient: 'from-[#0C2417] via-[#123021] to-[#0A1A11]',
     cardBg: 'bg-[#183D2B]/90',
     cardBorder: 'border-[#2EE59D]/30',
@@ -89,8 +90,8 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
     iconColor: 'text-[#FFFDE8]',
     furNoiseOpacity: 0.35,
     isDark: true,
-    avatarDefault: '/src/assets/images/plush_avatar_bear_1789230963775.jpg',
-    petDefault: '/src/assets/images/plush_pet_bunny_1789230976354.jpg',
+    avatarDefault: IMAGES.plushAvatarBear,
+    petDefault: IMAGES.plushPetBunny,
     cornerRadius: 28,
   },
   cream_cloud: {
@@ -98,7 +99,7 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
     name: 'Cream Cloud',
     hindiName: 'मलाईदार बादल',
     description: 'Cozy vanilla sherpa wool with warm toasted biscuit buttons and marshmallow plush feel.',
-    wallpaperUrl: undefined,
+    wallpaperUrl: IMAGES.plushCreamFur,
     bgGradient: 'from-[#FFF8ED] via-[#FCECD7] to-[#F5DEC0]',
     cardBg: 'bg-[#FFFDF9]/95',
     cardBorder: 'border-[#E8D4BE]/60',
@@ -112,8 +113,8 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
     iconColor: 'text-[#4A392A]',
     furNoiseOpacity: 0.15,
     isDark: false,
-    avatarDefault: '/src/assets/images/plush_avatar_bear_1789230963775.jpg',
-    petDefault: '/src/assets/images/plush_pet_bunny_1789230976354.jpg',
+    avatarDefault: IMAGES.plushAvatarBear,
+    petDefault: IMAGES.plushPetBunny,
     cornerRadius: 30,
   },
   custom: {
@@ -121,7 +122,7 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
     name: 'Custom Theme',
     hindiName: 'कस्टम थीम',
     description: 'Personalized color palette, velvet texture, and custom toy styling.',
-    wallpaperUrl: '/src/assets/images/plush_mint_fur_1789230936790.jpg',
+    wallpaperUrl: IMAGES.plushMintFur,
     bgGradient: 'from-[#EC407A] via-[#D81B60] to-[#AD1457]',
     cardBg: 'bg-[#F06292]/85',
     cardBorder: 'border-[#F8BBD0]/40',
@@ -135,8 +136,8 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
     iconColor: 'text-white',
     furNoiseOpacity: 0.25,
     isDark: false,
-    avatarDefault: '/src/assets/images/plush_avatar_bear_1789230963775.jpg',
-    petDefault: '/src/assets/images/plush_pet_bunny_1789230976354.jpg',
+    avatarDefault: IMAGES.plushAvatarBear,
+    petDefault: IMAGES.plushPetBunny,
     cornerRadius: 28,
   },
 };

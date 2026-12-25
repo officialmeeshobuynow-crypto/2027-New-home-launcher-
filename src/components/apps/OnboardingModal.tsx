@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sparkles, Heart, Smartphone, ArrowRight } from 'lucide-react';
 import { playPlushPop, triggerHaptic } from '../../utils/audio';
+import { IMAGES } from '../../assets/images';
 
 interface OnboardingModalProps {
   onDismiss: () => void;
@@ -31,7 +32,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
         {/* Character Illustration */}
         <div className="relative mx-auto w-24 h-24 rounded-full p-1.5 bg-white/25 shadow-xl mb-4 animate-gentle-bob">
           <img
-            src="/src/assets/images/plush_pet_bunny_1789230976354.jpg"
+            src={IMAGES.plushPetBunny}
             alt="Welcome Bunny"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover rounded-full"

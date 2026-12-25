@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { IMAGES } from '../../assets/images';
 import { Camera, RefreshCw, X, Image as ImageIcon, Sparkles, Zap, Check } from 'lucide-react';
 import { playCameraClick, triggerHaptic } from '../../utils/audio';
 
@@ -76,7 +77,7 @@ export const CameraApp: React.FC<CameraAppProps> = ({ onClose, soundEffects, hap
       }
     } else {
       // Simulate photo
-      const samplePhoto = '/src/assets/images/plush_avatar_bear_1789230963775.jpg';
+      const samplePhoto = IMAGES.plushAvatarBear;
       setPhotos((prev) => [samplePhoto, ...prev]);
     }
   };

@@ -6,3 +6,12 @@ coverage/
 *.log
 .env*
 !.env.example
+android/build-direct/
+android/.gradle/
+android/local.properties
+android/app/src/main/assets/www/
+android/*.jks
+*.apk
+*.idsig
+
+

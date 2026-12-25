@@ -1,4 +1,5 @@
 import { AppItem, WidgetItem } from '../types';
+import { IMAGES } from '../assets/images';
 
 export const INITIAL_APPS: AppItem[] = [
   // Pinned Dock Apps
@@ -354,7 +355,7 @@ export const DEFAULT_DOCK_APPS: string[] = [
 export const DEFAULT_USER_PROFILE = {
   name: 'Alex',
   greeting: 'Welcome to your soft world',
-  avatarUrl: '/src/assets/images/plush_avatar_bear_1789230963775.jpg',
+  avatarUrl: IMAGES.plushAvatarBear,
   avatarType: 'bear',
   petName: 'Fluffy Bunny',
   petType: 'bunny',
