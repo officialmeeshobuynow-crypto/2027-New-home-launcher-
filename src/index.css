@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@layer utilities {
+  /* Plush 3D Inflated Surface */
+  .plush-card {
+    border-radius: 28px;
+    box-shadow: 
+      0 12px 28px -6px rgba(0, 0, 0, 0.22),
+      0 4px 10px -2px rgba(0, 0, 0, 0.12),
+      inset 0 2px 4px rgba(255, 255, 255, 0.35),
+      inset 0 -3px 6px rgba(0, 0, 0, 0.18);
+    position: relative;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Plush 3D Button */
+  .plush-btn {
+    border-radius: 22px;
+    box-shadow: 
+      0 8px 16px -3px rgba(0, 0, 0, 0.2),
+      0 3px 6px -2px rgba(0, 0, 0, 0.1),
+      inset 0 2.5px 3px rgba(255, 255, 255, 0.45),
+      inset 0 -3px 5px rgba(0, 0, 0, 0.2);
+    transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .plush-btn:active {
+    transform: translateY(3px) scale(0.96);
+    box-shadow: 
+      0 2px 6px -1px rgba(0, 0, 0, 0.18),
+      inset 0 1px 2px rgba(255, 255, 255, 0.2),
+      inset 0 3px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Plush App Icon Squircle */
+  .plush-icon {
+    border-radius: 22px;
+    box-shadow: 
+      0 10px 20px -4px rgba(0, 0, 0, 0.24),
+      0 4px 8px -2px rgba(0, 0, 0, 0.15),
+      inset 0 2px 4px rgba(255, 255, 255, 0.4),
+      inset 0 -3px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  }
+
+  .plush-icon:active {
+    transform: translateY(3px) scale(0.93);
+    box-shadow: 
+      0 3px 8px -1px rgba(0, 0, 0, 0.2),
+      inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  /* 3D Soft Embossed Text */
+  .plush-text-3d {
+    text-shadow: 
+      0 1px 2px rgba(255, 255, 255, 0.5),
+      0 -1px 2px rgba(0, 0, 0, 0.2);
+  }
+
+  .plush-text-emboss {
+    text-shadow: 
+      0 -1px 1px rgba(0, 0, 0, 0.25),
+      0 1px 2px rgba(255, 255, 255, 0.4);
+  }
+
+  /* Micro Felt / Fur Grain Texture */
+  .fur-grain {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px), radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+    background-size: 8px 8px;
+    background-position: 0 0, 4px 4px;
+  }
+
+  /* Reference 1: Realistic Fluffy Green Fur Surface */
+  .plush-fur-bg {
+    background-color: #8CC64A;
+    background-image: url('/src/assets/images/plush_lime_fur_bg_1789232534744.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Reference 1: Furry Squircle Cards & Widgets */
+  .plush-fur-card {
+    background-color: #85C043;
+    background-image: url('/src/assets/images/plush_lime_fur_bg_1789232534744.jpg');
+    background-size: 320px;
+    background-position: center;
+    border-radius: 36px;
+    box-shadow: 
+      0 16px 32px -4px rgba(35, 60, 15, 0.42),
+      0 6px 14px -2px rgba(25, 45, 10, 0.28),
+      inset 0 3px 6px rgba(255, 255, 255, 0.55),
+      inset 0 -5px 10px rgba(20, 45, 10, 0.35);
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  /* Reference 1: Long Furry Pill Capsule (AMIGA, MERIENDA) */
+  .plush-fur-capsule {
+    background-color: #85C043;
+    background-image: url('/src/assets/images/plush_lime_fur_bg_1789232534744.jpg');
+    background-size: 380px;
+    border-radius: 9999px;
+    box-shadow: 
+      0 14px 28px -4px rgba(30, 55, 12, 0.4),
+      0 5px 12px -2px rgba(25, 45, 10, 0.25),
+      inset 0 3px 5px rgba(255, 255, 255, 0.55),
+      inset 0 -4px 8px rgba(18, 40, 8, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+
+  /* Reference 1: Circular Furry Embossed Socket / Button */
+  .plush-fur-socket {
+    border-radius: 9999px;
+    background-color: #7BB839;
+    background-image: url('/src/assets/images/plush_lime_fur_bg_1789232534744.jpg');
+    background-size: 160px;
+    box-shadow: 
+      inset 0 4px 8px rgba(15, 35, 8, 0.5),
+      inset 0 -2px 4px rgba(255, 255, 255, 0.35),
+      0 2px 5px rgba(255, 255, 255, 0.25);
+  }
+
+  /* Reference 2: 3D App Tile with User Photo */
+  .app-photo-tile {
+    border-radius: 28px;
+    box-shadow: 
+      0 12px 24px -4px rgba(0, 0, 0, 0.35),
+      0 4px 10px -2px rgba(0, 0, 0, 0.2),
+      inset 0 2px 4px rgba(255, 255, 255, 0.4),
+      inset 0 -3px 6px rgba(0, 0, 0, 0.25);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  }
+
+  .app-photo-tile:active {
+    transform: translateY(3px) scale(0.94);
+    box-shadow: 
+      0 4px 10px -2px rgba(0, 0, 0, 0.3),
+      inset 0 2px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Hide scrollbar for clean mobile experience */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes gentle-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+@keyframes pet-wiggle {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-6deg) scale(1.05);
+  }
+  75% {
+    transform: rotate(6deg) scale(1.05);
+  }
+}
+
+@keyframes heart-float {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-40px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.animate-gentle-bob {
+  animation: gentle-bob 4s ease-in-out infinite;
+}
+
+.animate-pet-wiggle {
+  animation: pet-wiggle 0.5s ease-in-out;
+}
+
+.animate-heart-float {
+  animation: heart-float 1s ease-out forwards;
+}

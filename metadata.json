@@ -1,0 +1,6 @@
+{
+  "name": "PlushHome - 3D Furry Android Theme Launcher",
+  "description": "Tactile 3D plush and furry Android launcher theme featuring soft inflated widgets, customizable pets and avatars, app drawer, and real apps.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
