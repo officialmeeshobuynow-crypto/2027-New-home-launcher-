@@ -2,16 +2,10 @@ package com.plushhome.launcher;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
-import android.content.BroadcastReceiver;
-import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
-import android.content.pm.PackageManager;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.webkit.JavascriptInterface;
-import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -20,31 +14,10 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
-import org.json.JSONObject;
-
 public class MainActivity extends Activity {
     private static final int FILE_CHOOSER_REQUEST = 1001;
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
-
-    private final BroadcastReceiver notifReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            if (webView == null) return;
-            String app = intent.getStringExtra("app");
-            String title = intent.getStringExtra("title");
-            String text = intent.getStringExtra("text");
-            try {
-                JSONObject obj = new JSONObject();
-                obj.put("app", app != null ? app : "Android");
-                obj.put("title", title != null ? title : "Notification");
-                obj.put("text", text != null ? text : "");
-                final String js = "window.__onPlushNotification && window.__onPlushNotification(" + obj.toString() + ");";
-                runOnUiThread(() -> webView.evaluateJavascript(js, null));
-            } catch (Exception ignored) {
-            }
-        }
-    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -97,6 +70,7 @@ public class MainActivity extends Activity {
                 }
                 filePathCallback = callback;
                 try {
+                    // System photo picker needs ZERO storage permissions on Android 6-16!
                     Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
                     intent.addCategory(Intent.CATEGORY_OPENABLE);
                     intent.setType("image/*");
@@ -108,22 +82,10 @@ public class MainActivity extends Activity {
                 }
                 return true;
             }
-
-            @Override
-            public void onPermissionRequest(PermissionRequest request) {
-                runOnUiThread(() -> request.grant(request.getResources()));
-            }
         });
 
         setContentView(webView);
         webView.loadUrl("file:///android_asset/www/index.html");
-
-        IntentFilter filter = new IntentFilter(PlushNotificationListener.ACTION_NOTIFICATION);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerReceiver(notifReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
-        } else {
-            registerReceiver(notifReceiver, filter);
-        }
     }
 
     @Override
@@ -143,8 +105,8 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        // As a Home Launcher, back should close modals inside WebView or stay home
         if (webView != null && webView.canGoBack()) {
             webView.goBack();
         }
@@ -152,10 +114,6 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        try {
-            unregisterReceiver(notifReceiver);
-        } catch (Exception ignored) {
-        }
         if (webView != null) {
             webView.destroy();
         }
@@ -163,17 +121,6 @@ public class MainActivity extends Activity {
     }
 
     public class PlushBridge {
-        @JavascriptInterface
-        public void openNotificationSettings() {
-            runOnUiThread(() -> {
-                try {
-                    startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));
-                } catch (Exception e) {
-                    Toast.makeText(MainActivity.this, "Open Settings > Notification Access", Toast.LENGTH_SHORT).show();
-                }
-            });
-        }
-
         @JavascriptInterface
         public void openDefaultLauncherSettings() {
             runOnUiThread(() -> {

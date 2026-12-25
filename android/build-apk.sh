@@ -35,15 +35,15 @@ cp -r "$REPO_ROOT/dist/"* "$ASSETS_DIR/www/"
   --java "$BUILD_DIR/gen" \
   --min-sdk-version 23 \
   --target-sdk-version 34 \
-  --version-code 3 \
-  --version-name "2.0.1" \
+  --version-code 4 \
+  --version-name "2.0.2" \
   "$BUILD_DIR/compiled_res/res.zip"
 
-# 4. Compile Java sources (Java 11 bytecode, compatible with d8 min-api 23)
+# 4. Compile Java sources (exclude sensitive NotificationListenerService)
 javac -source 11 -target 11 \
   -cp "$PLATFORM" \
   -d "$BUILD_DIR/classes" \
-  $(find "$JAVA_DIR" "$BUILD_DIR/gen" -name "*.java")
+  $(find "$JAVA_DIR" "$BUILD_DIR/gen" -name "*.java" ! -name "PlushNotificationListener.java")
 
 # 5. Convert classes to classes.dex using d8
 "$BT/d8" --lib "$PLATFORM" --min-api 23 --output "$BUILD_DIR/dex" \
