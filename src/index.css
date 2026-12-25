@@ -74,7 +74,7 @@
   /* Reference 1: Realistic Fluffy Green Fur Surface */
   .plush-fur-bg {
     background-color: #8CC64A;
-    background-image: url('/src/assets/images/plush_lime_fur_bg_1789232534744.jpg');
+    background-image: url('./assets/images/plush_lime_fur_bg_1789232534744.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -83,7 +83,7 @@
   /* Reference 1: Furry Squircle Cards & Widgets */
   .plush-fur-card {
     background-color: #85C043;
-    background-image: url('/src/assets/images/plush_lime_fur_bg_1789232534744.jpg');
+    background-image: url('./assets/images/plush_lime_fur_bg_1789232534744.jpg');
     background-size: 320px;
     background-position: center;
     border-radius: 36px;
@@ -99,7 +99,7 @@
   /* Reference 1: Long Furry Pill Capsule (AMIGA, MERIENDA) */
   .plush-fur-capsule {
     background-color: #85C043;
-    background-image: url('/src/assets/images/plush_lime_fur_bg_1789232534744.jpg');
+    background-image: url('./assets/images/plush_lime_fur_bg_1789232534744.jpg');
     background-size: 380px;
     border-radius: 9999px;
     box-shadow: 
@@ -114,7 +114,7 @@
   .plush-fur-socket {
     border-radius: 9999px;
     background-color: #7BB839;
-    background-image: url('/src/assets/images/plush_lime_fur_bg_1789232534744.jpg');
+    background-image: url('./assets/images/plush_lime_fur_bg_1789232534744.jpg');
     background-size: 160px;
     box-shadow: 
       inset 0 4px 8px rgba(15, 35, 8, 0.5),
@@ -195,3 +195,47 @@
 .animate-heart-float {
   animation: heart-float 1s ease-out forwards;
 }
+
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(0.45); opacity: 0.85; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+.eq-bar-anim {
+  transform-origin: bottom center;
+  animation: eq-bounce 1.2s ease-in-out infinite;
+}
+
+@keyframes banner-drop {
+  0% { transform: translateY(-130%) scale(0.95); opacity: 0; }
+  70% { transform: translateY(4px) scale(1.01); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.animate-banner-drop {
+  animation: banner-drop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Fluffy embossed plush surface helper */
+.plush-puff-shadow {
+  box-shadow:
+    0 12px 24px -6px rgba(14, 32, 62, 0.35),
+    0 4px 10px -2px rgba(14, 32, 62, 0.2),
+    inset 0 4px 8px rgba(255, 255, 255, 0.55),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.22);
+}
+
+.plush-puff-dark {
+  box-shadow:
+    0 14px 26px -6px rgba(4, 18, 12, 0.55),
+    0 4px 10px -2px rgba(0, 0, 0, 0.35),
+    inset 0 3px 6px rgba(255, 255, 255, 0.22),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.5);
+}
+
+.plush-embroidered-text {
+  text-shadow:
+    0 1.5px 1px rgba(255, 255, 255, 0.4),
+    0 -1px 2px rgba(10, 22, 50, 0.45);
+}
+

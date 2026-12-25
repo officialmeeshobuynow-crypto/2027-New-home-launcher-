@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PlushHome" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#DCEEFF</item>
+        <item name="android:statusBarColor">#DCEEFF</item>
+        <item name="android:navigationBarColor">#DCEEFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

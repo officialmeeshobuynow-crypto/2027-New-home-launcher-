@@ -15,6 +15,8 @@ interface PlushSettingsModalProps {
   onToggleSound: (enabled: boolean) => void;
   hapticFeedback: boolean;
   onToggleHaptic: (enabled: boolean) => void;
+  isDefaultHome?: boolean;
+  onOpenDefaultLauncherGuide?: () => void;
 }
 
 export const PlushSettingsModal: React.FC<PlushSettingsModalProps> = ({
@@ -29,6 +31,8 @@ export const PlushSettingsModal: React.FC<PlushSettingsModalProps> = ({
   onToggleSound,
   hapticFeedback,
   onToggleHaptic,
+  isDefaultHome = false,
+  onOpenDefaultLauncherGuide,
 }) => {
   const [editingName, setEditingName] = useState(userName);
   const [activeTab, setActiveTab] = useState<'themes' | 'preferences'>('themes');
@@ -93,6 +97,33 @@ export const PlushSettingsModal: React.FC<PlushSettingsModalProps> = ({
             className="w-9 h-9 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-90 flex items-center justify-center text-white border border-white/20 transition-all"
           >
             <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* 1-Tap Set as Default Home Launcher Banner */}
+        <div className="px-4 pt-2.5 pb-1 relative z-10">
+          <button
+            onClick={() => {
+              playPlushPop(soundEffects);
+              triggerHaptic(30, hapticFeedback);
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+              const native = (window as any).PlushNative;
+              if (native && typeof native.openDefaultLauncherSettings === 'function') {
+                native.openDefaultLauncherSettings();
+              } else if (onOpenDefaultLauncherGuide) {
+                onClose();
+                onOpenDefaultLauncherGuide();
+              }
+            }}
+            className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#32E675] to-[#10B981] text-[#052414] font-black text-xs shadow-lg active:scale-96 transition-transform flex items-center justify-between border border-white/50"
+          >
+            <span className="flex items-center gap-2">
+              <span className="text-base">🏠</span>
+              <span>{isDefaultHome ? 'PlushHome Default Launcher Active ✅' : 'Set as Default Home Launcher'}</span>
+            </span>
+            <span className="px-2 py-0.5 rounded-full bg-black/15 text-[10px] font-black">
+              {isDefaultHome ? 'CHANGE' : 'SET →'}
+            </span>
           </button>
         </div>
 

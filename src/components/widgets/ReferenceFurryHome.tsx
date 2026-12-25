@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { IMAGES } from '../../assets/images';
 import { Play, Pause, SkipBack, SkipForward, Star, Bell, Sun, Cloud, Sparkles, Coffee, Edit2, Settings } from 'lucide-react';
 import { playPlushPop, playPetChirp, triggerHaptic, startAmbientMusic, stopAmbientMusic } from '../../utils/audio';
 import confetti from 'canvas-confetti';
@@ -380,7 +381,7 @@ export const ReferenceFurryHome: React.FC<ReferenceFurryHomeProps> = ({
           className="relative w-52 h-52 cursor-pointer flex items-center justify-center group"
         >
           <img
-            src="/src/assets/images/plush_girl_hoodie_1789232550787.jpg"
+            src={IMAGES.plushGirlHoodie}
             alt="Plush Girl with Puppy"
             referrerPolicy="no-referrer"
             className="w-full h-full object-contain drop-shadow-[0_16px_28px_rgba(20,45,10,0.5)] group-hover:scale-105 transition-transform animate-gentle-bob"

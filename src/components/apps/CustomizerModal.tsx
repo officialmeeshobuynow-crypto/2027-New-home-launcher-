@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { IMAGES } from '../../assets/images';
 import { X, Sliders, User, Heart, LayoutGrid, Check, Plus, Trash2, Globe } from 'lucide-react';
 import { UserProfile, LauncherSettings, WidgetItem, ThemeConfig } from '../../types';
 import { playPlushPop, triggerHaptic } from '../../utils/audio';
@@ -121,13 +122,13 @@ export const CustomizerModal: React.FC<CustomizerModalProps> = ({
             <div className="grid grid-cols-2 gap-3">
               <div
                 onClick={() => {
-                  onUpdateProfile({ avatarUrl: '/src/assets/images/plush_avatar_bear_1789230963775.jpg' });
+                  onUpdateProfile({ avatarUrl: IMAGES.plushAvatarBear });
                   playPlushPop(soundEffects);
                 }}
                 className="p-3 rounded-2xl bg-white/10 hover:bg-white/20 cursor-pointer flex items-center gap-3 border border-white/20 active:scale-95"
               >
                 <img
-                  src="/src/assets/images/plush_avatar_bear_1789230963775.jpg"
+                  src={IMAGES.plushAvatarBear}
                   alt="Bear"
                   referrerPolicy="no-referrer"
                   className="w-12 h-12 rounded-full object-cover border border-white"
@@ -140,13 +141,13 @@ export const CustomizerModal: React.FC<CustomizerModalProps> = ({
 
               <div
                 onClick={() => {
-                  onUpdateProfile({ avatarUrl: '/src/assets/images/plush_pet_bunny_1789230976354.jpg' });
+                  onUpdateProfile({ avatarUrl: IMAGES.plushPetBunny });
                   playPlushPop(soundEffects);
                 }}
                 className="p-3 rounded-2xl bg-white/10 hover:bg-white/20 cursor-pointer flex items-center gap-3 border border-white/20 active:scale-95"
               >
                 <img
-                  src="/src/assets/images/plush_pet_bunny_1789230976354.jpg"
+                  src={IMAGES.plushPetBunny}
                   alt="Bunny"
                   referrerPolicy="no-referrer"
                   className="w-12 h-12 rounded-full object-cover border border-white"
