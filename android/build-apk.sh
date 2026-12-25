@@ -35,8 +35,8 @@ cp -r "$REPO_ROOT/dist/"* "$ASSETS_DIR/www/"
   --java "$BUILD_DIR/gen" \
   --min-sdk-version 23 \
   --target-sdk-version 34 \
-  --version-code 4 \
-  --version-name "2.0.2" \
+  --version-code 5 \
+  --version-name "2.0.3" \
   "$BUILD_DIR/compiled_res/res.zip"
 
 # 4. Compile Java sources (exclude sensitive NotificationListenerService)

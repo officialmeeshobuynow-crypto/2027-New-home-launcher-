@@ -51,6 +51,7 @@ export interface PhotoAppDef {
     | 'whatsapp'
     | 'youtube';
   systemAction?: string;
+  packageName?: string;
   url?: string;
 }
 
@@ -63,7 +64,8 @@ export const REFERENCE_3D_APPS: PhotoAppDef[] = [
     bezelShadow: 'rgba(13, 128, 52, 0.55)',
     innerBg: 'radial-gradient(circle at 50% 35%, #1F3D29 0%, #09130D 100%)',
     badgeType: 'spotify',
-    systemAction: 'music',
+    packageName: 'com.spotify.music',
+    url: 'https://open.spotify.com',
   },
   {
     id: 'netflix',
@@ -73,6 +75,7 @@ export const REFERENCE_3D_APPS: PhotoAppDef[] = [
     bezelShadow: 'rgba(180, 12, 22, 0.55)',
     innerBg: 'radial-gradient(circle at 50% 65%, #99131B 0%, #2B0306 100%)',
     badgeType: 'netflix',
+    packageName: 'com.netflix.mediaclient',
     url: 'https://www.netflix.com',
   },
   {
@@ -83,6 +86,7 @@ export const REFERENCE_3D_APPS: PhotoAppDef[] = [
     bezelShadow: 'rgba(14, 155, 168, 0.55)',
     innerBg: 'radial-gradient(circle at 50% 40%, #1E242B 0%, #090A0D 100%)',
     badgeType: 'tiktok',
+    packageName: 'com.zhiliaoapp.musically',
     url: 'https://www.tiktok.com',
   },
   {
@@ -93,6 +97,7 @@ export const REFERENCE_3D_APPS: PhotoAppDef[] = [
     bezelShadow: 'rgba(66, 84, 112, 0.4)',
     innerBg: 'linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%)',
     badgeType: 'gmail',
+    packageName: 'com.google.android.gm',
     url: 'mailto:',
   },
   {
@@ -103,6 +108,7 @@ export const REFERENCE_3D_APPS: PhotoAppDef[] = [
     bezelShadow: 'rgba(59, 130, 246, 0.35)',
     innerBg: 'linear-gradient(180deg, #FFFFFF 0%, #EBF2FB 100%)',
     badgeType: 'google',
+    packageName: 'com.google.android.googlequicksearchbox',
     url: 'https://www.google.com',
   },
   {
@@ -113,6 +119,7 @@ export const REFERENCE_3D_APPS: PhotoAppDef[] = [
     bezelShadow: 'rgba(20, 88, 196, 0.5)',
     innerBg: 'radial-gradient(circle at 35% 40%, #E3F2FF 0%, #7BB8F5 100%)',
     badgeType: 'maps',
+    packageName: 'com.google.android.apps.maps',
     url: 'https://maps.google.com',
   },
   {
@@ -123,17 +130,19 @@ export const REFERENCE_3D_APPS: PhotoAppDef[] = [
     bezelShadow: 'rgba(24, 119, 242, 0.52)',
     innerBg: 'radial-gradient(circle at 50% 35%, #5FB0FF 0%, #1565C0 100%)',
     badgeType: 'facebook',
+    packageName: 'com.facebook.katana',
     url: 'https://www.facebook.com',
   },
   {
     id: 'appstore',
-    name: 'Apps',
+    name: 'Play Store',
     bezelGradient: 'linear-gradient(145deg, #49C5FF 0%, #0D8AF0 48%, #074C9C 100%)',
     bezelBorder: '#93DEFF',
     bezelShadow: 'rgba(13, 138, 240, 0.52)',
     innerBg: 'radial-gradient(circle at 50% 30%, #4DC3FF 0%, #0A6ED1 100%)',
     badgeType: 'appstore',
-    systemAction: 'drawer',
+    packageName: 'com.android.vending',
+    url: 'https://play.google.com',
   },
   {
     id: 'chrome',
@@ -143,6 +152,7 @@ export const REFERENCE_3D_APPS: PhotoAppDef[] = [
     bezelShadow: 'rgba(190, 28, 28, 0.5)',
     innerBg: 'radial-gradient(circle at 55% 40%, #C92A2A 0%, #6E0E0E 100%)',
     badgeType: 'chrome',
+    packageName: 'com.android.chrome',
     url: 'https://www.google.com',
   },
   {
@@ -153,6 +163,7 @@ export const REFERENCE_3D_APPS: PhotoAppDef[] = [
     bezelShadow: 'rgba(0, 0, 0, 0.6)',
     innerBg: 'radial-gradient(circle at 50% 50%, #1F2937 0%, #090D16 100%)',
     badgeType: 'clock',
+    packageName: 'com.google.android.deskclock',
     systemAction: 'clock',
   },
   {
@@ -163,7 +174,8 @@ export const REFERENCE_3D_APPS: PhotoAppDef[] = [
     bezelShadow: 'rgba(71, 85, 105, 0.42)',
     innerBg: 'linear-gradient(180deg, #F8FAFC 0%, #DDE5EE 100%)',
     badgeType: 'calendar',
-    systemAction: 'clock',
+    packageName: 'com.google.android.calendar',
+    url: 'https://calendar.google.com',
   },
   {
     id: 'instagram',
@@ -173,6 +185,7 @@ export const REFERENCE_3D_APPS: PhotoAppDef[] = [
     bezelShadow: 'rgba(225, 48, 108, 0.48)',
     innerBg: 'linear-gradient(45deg, #FCB045 0%, #FD1D1D 48%, #833AB4 100%)',
     badgeType: 'instagram',
+    packageName: 'com.instagram.android',
     url: 'https://www.instagram.com',
   },
   {
@@ -183,6 +196,7 @@ export const REFERENCE_3D_APPS: PhotoAppDef[] = [
     bezelShadow: 'rgba(217, 119, 6, 0.45)',
     innerBg: 'repeating-linear-gradient(180deg, #FFFDF2 0px, #FFFDF2 9px, #D6DFEB 9.5px, #FFFDF2 10px)',
     badgeType: 'notes',
+    packageName: 'com.google.android.keep',
     systemAction: 'notes',
   },
   {
@@ -193,7 +207,8 @@ export const REFERENCE_3D_APPS: PhotoAppDef[] = [
     bezelShadow: 'rgba(20, 168, 78, 0.5)',
     innerBg: 'radial-gradient(circle at 50% 45%, #2EE070 0%, #0C7A3D 100%)',
     badgeType: 'whatsapp',
-    url: 'https://web.whatsapp.com',
+    packageName: 'com.whatsapp',
+    url: 'https://wa.me/',
   },
   {
     id: 'youtube',
@@ -203,6 +218,7 @@ export const REFERENCE_3D_APPS: PhotoAppDef[] = [
     bezelShadow: 'rgba(200, 22, 14, 0.5)',
     innerBg: 'radial-gradient(circle at 50% 45%, #FF2A20 0%, #730A05 100%)',
     badgeType: 'youtube',
+    packageName: 'com.google.android.youtube',
     url: 'https://www.youtube.com',
   },
 ];

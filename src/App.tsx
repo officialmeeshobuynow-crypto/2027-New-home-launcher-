@@ -71,7 +71,7 @@ import { OnboardingModal } from './components/apps/OnboardingModal';
 import { FUR_THEMES_17, FurTheme17 } from './constants/furThemes17';
 
 import { playPlushPop, triggerHaptic } from './utils/audio';
-import { Bell, Sparkles, LayoutGrid } from 'lucide-react';
+import { Bell, Sparkles, LayoutGrid, Home } from 'lucide-react';
 
 const INITIAL_NOTIFICATIONS: BannerAlert[] = [
   {
@@ -270,6 +270,17 @@ export default function App() {
   // Flashlight state
   const [flashlightActive, setFlashlightActive] = useState(false);
 
+  // Track whether PlushHome 3D is currently set as the Android Default Home Launcher
+  const [isDefaultHome, setIsDefaultHome] = useState<boolean>(() => {
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const native = (window as any).PlushNative;
+      return Boolean(native && typeof native.isDefaultLauncher === 'function' && native.isDefaultLauncher());
+    } catch {
+      return false;
+    }
+  });
+
   // Auto-hide the welcome banner softly after 6 seconds
   useEffect(() => {
     if (!activeBanner) return;
@@ -277,10 +288,18 @@ export default function App() {
     return () => clearTimeout(t);
   }, [activeBanner]);
 
-  // Listen for native Android notification bridge callbacks
+  // Listen for native Android callbacks (resume, back button, notifications)
   useEffect(() => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (window as any).__onPlushNotification = (payload: { app?: string; title?: string; text?: string }) => {
+    const win = window as any;
+    win.__onPlushResume = () => {
+      try {
+        if (win.PlushNative && typeof win.PlushNative.isDefaultLauncher === 'function') {
+          setIsDefaultHome(Boolean(win.PlushNative.isDefaultLauncher()));
+        }
+      } catch {}
+    };
+    win.__onPlushNotification = (payload: { app?: string; title?: string; text?: string }) => {
       const incoming: BannerAlert = {
         id: `nat-${Date.now()}`,
         app: payload?.app || 'Android',
@@ -293,6 +312,38 @@ export default function App() {
       setActiveBanner(incoming);
     };
   }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (window as any).__onPlushBack = () => {
+      if (isPhotoStudioOpen) { setIsPhotoStudioOpen(false); return true; }
+      if (isNotificationsOpen) { setIsNotificationsOpen(false); return true; }
+      if (isGuideOpen) { setIsGuideOpen(false); return true; }
+      if (isSettingsOpen) { setIsSettingsOpen(false); return true; }
+      if (isDrawerOpen) { setIsDrawerOpen(false); return true; }
+      if (isThemeStoreOpen) { setIsThemeStoreOpen(false); return true; }
+      if (isCustomizerOpen) { setIsCustomizerOpen(false); return true; }
+      if (isPhoneOpen) { setIsPhoneOpen(false); return true; }
+      if (isAmigaOpen) { setIsAmigaOpen(false); return true; }
+      if (isMeriendaOpen) { setIsMeriendaOpen(false); return true; }
+      if (isFavoritesOpen) { setIsFavoritesOpen(false); return true; }
+      if (activeAppModal) { setActiveAppModal(null); return true; }
+      return false;
+    };
+  }, [
+    isPhotoStudioOpen,
+    isNotificationsOpen,
+    isGuideOpen,
+    isSettingsOpen,
+    isDrawerOpen,
+    isThemeStoreOpen,
+    isCustomizerOpen,
+    isPhoneOpen,
+    isAmigaOpen,
+    isMeriendaOpen,
+    isFavoritesOpen,
+    activeAppModal,
+  ]);
 
   // Persistence effects
   useEffect(() => {
@@ -563,6 +614,12 @@ export default function App() {
   const isPhotoMode = mainViewMode === 'photo_apps';
 
   const handlePhotoAppLaunch = (app: PhotoAppDef) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const native = (window as any).PlushNative;
+    if (native && typeof native.launchApp === 'function' && app.packageName) {
+      native.launchApp(app.packageName, app.url || '');
+      return;
+    }
     if (app.systemAction === 'music') setActiveAppModal('music');
     else if (app.systemAction === 'clock') setActiveAppModal('clock');
     else if (app.systemAction === 'notes') setActiveAppModal('notes');
@@ -570,6 +627,18 @@ export default function App() {
     else if (app.systemAction === 'drawer') setIsDrawerOpen(true);
     else if (app.url) window.open(app.url, '_blank', 'noopener,noreferrer');
     else setIsDrawerOpen(true);
+  };
+
+  const handleSetDefaultLauncher = () => {
+    playPlushPop(settings.soundEffects);
+    triggerHaptic(25, settings.hapticFeedback);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const native = (window as any).PlushNative;
+    if (native && typeof native.openDefaultLauncherSettings === 'function') {
+      native.openDefaultLauncherSettings();
+    } else {
+      setIsGuideOpen(true);
+    }
   };
 
   const triggerCuteBanner = () => {
@@ -640,8 +709,8 @@ export default function App() {
           }}
         />
 
-        {/* Top Switcher Bar: 3D Photo Apps / Furry Home / Cute Banner Shade */}
-        <div className="relative z-20 px-3 pt-1 pb-1.5 flex items-center justify-between gap-2">
+        {/* Top Switcher Bar: 3D Photo Apps / Furry Home / Set Home / Panel */}
+        <div className="relative z-20 px-2.5 pt-1 pb-1.5 flex items-center justify-between gap-1.5">
           <div
             className={`flex items-center p-0.5 rounded-full backdrop-blur-md border ${
               isPhotoMode
@@ -654,7 +723,7 @@ export default function App() {
                 playPlushPop(settings.soundEffects);
                 setMainViewMode('photo_apps');
               }}
-              className={`px-3 py-1 rounded-full text-[11px] font-black flex items-center gap-1 transition-all ${
+              className={`px-2.5 py-1 rounded-full text-[10.5px] font-black flex items-center gap-1 transition-all ${
                 isPhotoMode
                   ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow'
                   : 'text-white/85 hover:text-white'
@@ -668,32 +737,47 @@ export default function App() {
                 playPlushPop(settings.soundEffects);
                 setMainViewMode('furry_home');
               }}
-              className={`px-3 py-1 rounded-full text-[11px] font-black flex items-center gap-1 transition-all ${
+              className={`px-2.5 py-1 rounded-full text-[10.5px] font-black flex items-center gap-1 transition-all ${
                 !isPhotoMode
                   ? 'bg-white text-emerald-950 shadow'
                   : 'text-slate-700 hover:text-slate-900'
               }`}
             >
               <Sparkles className="w-3 h-3" />
-              <span>Furry Home</span>
+              <span>Furry</span>
             </button>
           </div>
 
-          <button
-            onClick={() => {
-              playPlushPop(settings.soundEffects);
-              triggerHaptic(20, settings.hapticFeedback);
-              setIsNotificationsOpen(true);
-            }}
-            className={`px-3 py-1.5 rounded-full text-[11px] font-black flex items-center gap-1.5 shadow active:scale-95 transition-transform border ${
-              bannerTheme === 'sky'
-                ? 'bg-gradient-to-r from-[#72C2FA] to-[#3B9DF2] text-white border-white'
-                : 'bg-[#0E3824] text-[#4CFF7B] border-emerald-400/50'
-            }`}
-          >
-            <Bell className="w-3.5 h-3.5 fill-current" />
-            <span>Panel</span>
-          </button>
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={handleSetDefaultLauncher}
+              title="Set PlushHome 3D as Default Home Launcher"
+              className={`px-2.5 py-1.5 rounded-full text-[10.5px] font-black flex items-center gap-1 shadow active:scale-95 transition-transform border ${
+                isDefaultHome
+                  ? 'bg-emerald-500 text-white border-emerald-200'
+                  : 'bg-gradient-to-r from-emerald-400 to-green-500 text-emerald-950 border-white'
+              }`}
+            >
+              <Home className="w-3 h-3 stroke-[2.6]" />
+              <span>{isDefaultHome ? 'Active' : 'Set Home'}</span>
+            </button>
+
+            <button
+              onClick={() => {
+                playPlushPop(settings.soundEffects);
+                triggerHaptic(20, settings.hapticFeedback);
+                setIsNotificationsOpen(true);
+              }}
+              className={`px-2.5 py-1.5 rounded-full text-[10.5px] font-black flex items-center gap-1 shadow active:scale-95 transition-transform border ${
+                bannerTheme === 'sky'
+                  ? 'bg-gradient-to-r from-[#72C2FA] to-[#3B9DF2] text-white border-white'
+                  : 'bg-[#0E3824] text-[#4CFF7B] border-emerald-400/50'
+              }`}
+            >
+              <Bell className="w-3 h-3 fill-current" />
+              <span>Panel</span>
+            </button>
+          </div>
         </div>
 
         {/* Cute Floating Plush Notification Banner (Cleanly below switcher bar!) */}
@@ -759,7 +843,12 @@ export default function App() {
                 : 'hue-rotate(25deg) saturate(120%) brightness(65%)'
               : activeFurTheme.filterStyle
           }
-          onOpenPhone={() => setIsPhoneOpen(true)}
+          onOpenPhone={() => {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            const native = (window as any).PlushNative;
+            if (native && typeof native.openDialer === 'function') native.openDialer();
+            else setIsPhoneOpen(true);
+          }}
           onOpenMessages={() => setActiveAppModal('notes')}
           onOpenAppDrawer={() => setIsDrawerOpen(true)}
           onOpenPhotoStudio={() => {
@@ -923,10 +1012,17 @@ export default function App() {
           onToggleSound={(enabled) => setSettings((prev) => ({ ...prev, soundEffects: enabled }))}
           hapticFeedback={settings.hapticFeedback}
           onToggleHaptic={(enabled) => setSettings((prev) => ({ ...prev, hapticFeedback: enabled }))}
+          isDefaultHome={isDefaultHome}
+          onOpenDefaultLauncherGuide={() => setIsGuideOpen(true)}
         />
 
         {/* --- DEFAULT LAUNCHER GUIDE --- */}
-        {isGuideOpen && <DefaultLauncherGuide onClose={() => setIsGuideOpen(false)} />}
+        {isGuideOpen && (
+          <DefaultLauncherGuide
+            onClose={() => setIsGuideOpen(false)}
+            isDefaultHome={isDefaultHome}
+          />
+        )}
 
         {/* --- ADD CUSTOM APP MODAL --- */}
         {isAddAppOpen && (
